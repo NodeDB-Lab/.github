@@ -1,0 +1,128 @@
+name: Bug report
+description: Something is broken, incorrect, or lost data.
+title: "<one-line summary of what is broken>"
+labels: ["type:bug", "status:needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A good bug report is **reproducible** and pins **exactly when it happened**.
+        Fill every required field — an issue we cannot reproduce or place in a build cannot be fixed.
+
+        **Security vulnerability?** Do not file it here — use this repo's private
+        security advisory (Security tab → Report a vulnerability).
+
+  - type: input
+    id: version
+    attributes:
+      label: Version / build tested against
+      description: A released tag, or `main @ <short-sha>` for a source build. Never "latest".
+      placeholder: "v0.3.0   (or   main @ 8e84501a)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One paragraph — what is wrong, and why it matters.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Exact, minimal, copy-pasteable steps from a clean state. Annotate what each step returned. The single most important field.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        ### Severity — answer the facts, then pick the level
+
+        Severity is a **technical** measure of impact — **not** priority (urgency), which the
+        maintainers set at triage. Answer honestly; the answers determine the level.
+
+  - type: checkboxes
+    id: severity-facts
+    attributes:
+      label: What actually happened? (check all that are true)
+      options:
+        - label: "Acknowledged/committed data was lost, corrupted, or silently wrong"
+        - label: "The process crashed, hung, or failed to start"
+        - label: "A security or isolation boundary was crossed"
+        - label: "Core functionality is broken with no acceptable workaround"
+        - label: "A workaround exists"
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Proposed severity
+      description: >
+        SEV-1: data loss / corruption / security / crash, no workaround.
+        SEV-2: major functionality broken, no acceptable workaround.
+        SEV-3: feature wrong but operational and a workaround exists.
+        SEV-4: minimal / cosmetic. Maintainers confirm or adjust at triage.
+      options:
+        - "SEV-1 — Critical: data loss, corruption, security, or crash; no workaround"
+        - "SEV-2 — High: major functionality broken; no acceptable workaround"
+        - "SEV-3 — Medium: feature wrong, but operational and a workaround exists"
+        - "SEV-4 — Low: minimal / cosmetic"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reproducibility
+    attributes:
+      label: Reproducibility
+      options:
+        - "Always — every attempt"
+        - "Intermittent — some attempts"
+        - "Seen once — could not reproduce again"
+    validations:
+      required: true
+
+  - type: input
+    id: regression
+    attributes:
+      label: Last known-good version / commit (if a regression)
+      description: The tag or short SHA where it last worked. Leave blank if unknown or never worked.
+    validations:
+      required: false
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment & logs
+      description: OS + arch, notable flags/config, and any relevant log lines or stack traces.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I reproduced this on a released tag or a current `main` build.
+          required: true
+        - label: This is not a security vulnerability (those go to a private advisory).
+          required: true
